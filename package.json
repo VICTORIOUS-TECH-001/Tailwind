@@ -1,6 +1,30 @@
 {
+  "name": "ai-pdf-reader",
+  "version": "2.1.0",
+  "private": true,
+  "description": "AI-powered PDF reader: read aloud, speed reading, notes & vault with Neon cloud sync, and free-tier GLM (Z.ai) summaries.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:init": "node scripts/db-init.mjs",
+    "build:legacy-css": "@tailwindcss/cli -i ./src/input.css -o ./src/output.css"
+  },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.0",
-    "tailwindcss": "^4.3.0"
+    "@neondatabase/serverless": "^1.0.0",
+    "next": "^16.0.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
   }
 }
