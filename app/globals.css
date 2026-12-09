@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b1120;
+  --color-panel: #111827;
+  --color-accent: #818cf8;
+  --color-accent-strong: #6366f1;
+  --color-violet: #8b5cf6;
+  --color-mint: #10b981;
+}
+
+@layer components {
+  /* ── Panels ──────────────────────────────────────────────────────── */
+  .glass-panel {
+    background: color-mix(in oklab, var(--color-panel) 70%, transparent);
+    backdrop-filter: blur(var(--blur-xl));
+    border-radius: var(--radius-3xl);
+    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  }
+
+  .glass-hover {
+    transition: all 300ms;
+  }
+  .glass-hover:hover {
+    border-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    transform: translateY(-2px);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2.5);
+    background-image: linear-gradient(to right, var(--color-mint), #059669);
+    color: #fff;
+    font-weight: 600;
+    padding-block: calc(var(--spacing) * 2.5);
+    padding-inline: calc(var(--spacing) * 5);
+    border-radius: calc(infinity * 1px);
+    cursor: pointer;
+    transition: all 200ms;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    background: color-mix(in srgb, #fff 10%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 20%, transparent);
+    color: #cbd5e1;
+    font-weight: 600;
+    padding-block: calc(var(--spacing) * 2.5);
+    padding-inline: calc(var(--spacing) * 5);
+    border-radius: calc(infinity * 1px);
+    cursor: pointer;
+    transition: background 200ms;
+  }
+  .btn-secondary:hover {
+    background: color-mix(in srgb, #fff 20%, transparent);
+  }
+
+  /* ── Notes ───────────────────────────────────────────────────────── */
+  .note-item {
+    background: color-mix(in srgb, #000 30%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    border-radius: var(--radius-2xl);
+    padding: calc(var(--spacing) * 3);
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .note-content {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-block: calc(var(--spacing) * 1);
+  }
+  .note-btn-small {
+    background: color-mix(in srgb, #fff 8%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 15%, transparent);
+    color: #94a3b8;
+    font-size: var(--text-xs);
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2.5);
+    border-radius: calc(infinity * 1px);
+    cursor: pointer;
+  }
+  .note-btn-small:hover {
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+    color: #fff;
+  }
+
+  /* ── Listen Vault ────────────────────────────────────────────────── */
+  .audio-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 2);
+    background: color-mix(in srgb, #000 30%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    border-radius: var(--radius-2xl);
+    padding: calc(var(--spacing) * 3);
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .icon-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
+    border-radius: calc(infinity * 1px);
+    background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+    color: #fff;
+    cursor: pointer;
+    font-size: var(--text-xs);
+  }
+  .icon-sm:hover {
+    background: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  /* ── Modals ──────────────────────────────────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+  }
+  .modal-content {
+    width: min(92vw, 560px);
+    background: var(--color-panel);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 30%, transparent);
+    border-radius: var(--radius-3xl);
+    padding: calc(var(--spacing) * 6);
+  }
+  .modal-content textarea {
+    width: 100%;
+    min-height: 8rem;
+    background: rgb(0 0 0 / 0.4);
+    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    border-radius: var(--radius-2xl);
+    padding: calc(var(--spacing) * 3);
+    color: #e2e8f0;
+    resize: vertical;
+  }
+  .modal-btn {
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    border-radius: calc(infinity * 1px);
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid color-mix(in srgb, #fff 15%, transparent);
+    background: color-mix(in srgb, #fff 10%, transparent);
+    color: #e2e8f0;
+  }
+  .modal-btn.modal-save {
+    background-image: linear-gradient(to right, var(--color-accent-strong), var(--color-violet));
+    border: none;
+    color: #fff;
+  }
+}
+
+/* ── Recording indicator ───────────────────────────────────────────── */
+@keyframes pulse-rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Print rules (restore the lost "no-print" behaviour) ───────────── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
